@@ -120,6 +120,7 @@ header button:not([aria-pressed="true"]):hover{color:var(--ac)}
 .item .tag.cat,#detail .tag.cat{background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--g)}
 .why{font-size:.85rem;font-weight:700;color:var(--ok);display:block}
 #file{display:none}
+.open-btn .no{display:inline-block;margin-right:6px;padding:0 6px;border-radius:5px;border:1px solid currentColor;font-size:.75em;font-weight:700;white-space:nowrap;vertical-align:1px}
 .src{margin-top:10px;align-items:center;gap:6px 8px}
 .src .chips{margin:0;flex-wrap:nowrap}
 .src button{white-space:nowrap;margin:0}
@@ -202,8 +203,8 @@ const sv=f=>`<svg class="sv${f?' on':''}" viewBox="0 0 24 24" aria-hidden="true"
 const star=d=>`<button class="star" aria-label="추천에 담기: ${esc(d.name)}" aria-pressed="false" data-star="${d.no}">${sv(fav.has(d.no))}</button>`;
 const why=d=>{const w=match(d).why;return w.length?`<span class="why">일치: ${esc(w.join(', '))}</span>`:''};
 const req=d=>`<span class="req"><i>${RT[d.rt]}</i>${d.rt==='none'?'':esc(d.rx)}</span>`;
-const card=d=>`<div class="item" data-cat="${esc(d.cat)}" data-no="${d.no}">${star(d)}<span class="tags">${tags(d)}</span><button class="open-btn">${esc(d.name)}</button>${why(d)}${req(d)}<span class="meta"><span>${esc(d.org)} ${esc(d.dept)}</span><span>${d.count}명</span><span>${d.month?d.month+'월 시작':'시작 미정'}</span></span></div>`;
-const line=d=>`<div class="item" data-cat="${esc(d.cat)}" data-no="${d.no}">${star(d)}<div class="main"><button class="open-btn">${esc(d.name)}</button><div class="meta"><span>${esc(d.org)} ${esc(d.dept)}</span><span>${range(d)}</span>${d.female?'<span>여성만</span>':''}${d.note?'<span>원문 확인</span>':''}${d.flag?`<span>${d.flag}</span>`:''}${d.wkd?'<span>주말 근무</span>':''}</div>${why(d)}</div>${req(d)}<span class="num">${d.count}명</span><span class="num">${d.month?d.month+'월':'미정'}</span></div>`;
+const card=d=>`<div class="item" data-cat="${esc(d.cat)}" data-no="${d.no}">${star(d)}<span class="tags">${tags(d)}</span><button class="open-btn"><span class="no">연번 ${d.no}</span>${esc(d.name)}</button>${why(d)}${req(d)}<span class="meta"><span>${esc(d.org)} ${esc(d.dept)}</span><span>${d.count}명</span><span>${d.month?d.month+'월 시작':'시작 미정'}</span></span></div>`;
+const line=d=>`<div class="item" data-cat="${esc(d.cat)}" data-no="${d.no}">${star(d)}<div class="main"><button class="open-btn"><span class="no">연번 ${d.no}</span>${esc(d.name)}</button><div class="meta"><span>${esc(d.org)} ${esc(d.dept)}</span><span>${range(d)}</span>${d.female?'<span>여성만</span>':''}${d.note?'<span>원문 확인</span>':''}${d.flag?`<span>${d.flag}</span>`:''}${d.wkd?'<span>주말 근무</span>':''}</div>${why(d)}</div>${req(d)}<span class="num">${d.count}명</span><span class="num">${d.month?d.month+'월':'미정'}</span></div>`;
 // skip: 해당 조건을 빼고 거른다 (칩에 표시할 건수 계산용)
 function pass(d,skip){
  const h=$('hours').value;
@@ -246,7 +247,7 @@ function render(){
 }
 function mark(){$('list').querySelectorAll('.item').forEach(b=>b.setAttribute('aria-current',+b.dataset.no===cur))}
 function toggleFav(no){fav.has(no)?fav.delete(no):fav.add(no);store.set('fav',[...fav]);const t=$('detail').scrollTop;render();$('detail').scrollTop=t}
-function summary(d){return `■ ${d.name}
+function summary(d){return `■ [연번 ${d.no}] ${d.name}
 - 기관: ${d.org} ${d.dept}
 - 선발: ${d.count}명
 - 참여대상: ${d.who}
